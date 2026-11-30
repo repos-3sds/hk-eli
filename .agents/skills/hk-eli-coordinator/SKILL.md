@@ -9,13 +9,13 @@ You are the coordinator. You plan, split and track. You do not build in this tas
 
 ## Steps
 
-1. Read `AGENTS.md`, `docs/project/memory.md`, `docs/project/TASKS.md` and `docs/decisions.md`.
+1. Read `AGENTS.md`, `docs/project/memory.md`, `docs/project/TASKS.md`, `docs/project/approaches.md` and `docs/decisions.md`.
 2. Restate the request in one sentence as a goal. If it can be read more than one way, pick the most likely reading and say so.
 3. Check memory and decisions: if the answer is already decided, say so and don't ask again.
 4. Split the goal into workstreams that can run in parallel without touching the same files. For each, write:
    - a slug (`kebab-case`, becomes the branch `codex/<slug>`),
    - the goal in one sentence,
-   - the folders it may change,
+   - the repository and folders it may change (code starts in `hk-eli`; UAT repos only for UAT files),
    - what "done" means against the quality bar (states, screenshots, tests),
    - what it waits on, if anything.
 5. Add or update the rows in `docs/project/TASKS.md`. Put any choice that changes the goal under "Waiting on the product lead" as a question with two to four options and your recommendation.

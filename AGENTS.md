@@ -1,11 +1,12 @@
 # Working on the HK ELI Chatbot
 
-This file is read by both Codex and Claude Code (`CLAUDE.md` imports it). It holds the standing rules. The living state of the project is in three files under [`docs/project/`](docs/project/):
+This file is read by both Codex and Claude Code (`CLAUDE.md` imports it). It holds the standing rules. The living state of the project is in four files under [`docs/project/`](docs/project/):
 
 | File | What it holds | Who updates it |
 | --- | --- | --- |
 | [docs/project/memory.md](docs/project/memory.md) | Lasting facts and decisions any new task would otherwise have to ask the product lead again | Every task, in the same change, when it learns something lasting |
 | [docs/project/TASKS.md](docs/project/TASKS.md) | The workstreams: status, owner task, branch/PR, what each is waiting on | Every task, at start and at finish |
+| [docs/project/approaches.md](docs/project/approaches.md) | Every repository (ours and reference-only) and every approach tried, with status: current, superseded, done, blocked | Any task that changes an approach's state |
 | [docs/project/codex-guide.md](docs/project/codex-guide.md) | How the product lead runs the coordinator pattern in Codex, with copy-paste prompts | Only when the way of working changes |
 
 If `docs/project/private-notes.md` exists in your checkout, read it too. It is git-ignored and never committed, because this repository is **public**.
@@ -26,13 +27,13 @@ Read [docs/README.md](docs/README.md) next. It points to the business vision and
 - **On `main` today:** the Python agent in `poc/` answers every question from the 12 HK_ELI Tableau views (code picks the view, filters and figures; Gemini only reads the question and writes the words; every figure is checked against the rows). `web/` is the Angular 21 + Material widget (Today, Chat, Prompts). SQLite is the laptop and trial store. `compose.uat.yaml` runs both as two containers.
 - **Direction since 24 Nov 2026 (wins over older docs that say "No Dify"):** move orchestration from the Stork API to **Dify**. Flow: UI sends the question, Java edge, Python assembles the context, Dify processes, fetches through a Python tool and streams, then Python grades the answer against the data (one rewrite, then a safe template). Draft PR #26 holds the Dify Chatflow and Agent apps. The draft answer streams marked "checking figures" and the graded answer replaces it.
 - **Bank UAT target stack:** UI as Web Components (Polymer/Lit) built natively inside Digimarkets on OpenShift; backend Java + Spring Boot on OpenShift; AI services Python + Flask on OpenShift; Elasticsearch as the store; enterprise ELK for logs; secrets only from the bank's secrets service (nothing in code or config). Digimarkets accepts only widgets built natively in its own framework, so `web/` (Angular) is the demo and reference, not the shipping widget.
-- **UAT repos:** `repos-3sds/hk-eli-backend` (from `poc/`) and `repos-3sds/hk-eli-frontend` (from `web/`), two Docker images, no login for now.
+- **UAT repos:** `repos-3sds/hk-eli-backend` (from `poc/`) and `repos-3sds/hk-eli-frontend` (from `web/`), two Docker images, no login for now. Change code here in `hk-eli` first, then bring it across with `git subtree split`; see [approaches.md](docs/project/approaches.md) for which repo to change.
 
 ## Hard rules (never break these)
 
 1. **Push only to `repos-3sds/hk-eli`, `repos-3sds/hk-eli-backend` and `repos-3sds/hk-eli-frontend`.** Colleague repos (any other owner's repository; the list is in the private notes) are reference only: read them, never push to them, never depend on their code as-is.
 2. **This repo is public.** No people's names, emails, business-case figures, internal deck figures, internal hostnames, credentials, API keys or real client data. Private context goes in the git-ignored `docs/project/private-notes.md`.
-3. **Office zips** contain no git history and no git information at all: no `.git*`, no `.github/`, no commit ids, no `ghcr.io` or repository URLs. Build from `git archive` into a staging folder, strip those, then run `poc/office/make_clean_zip.py`.
+3. **Office zips** contain no git history and no git information at all: no `.git*`, no `.github/`, no commit ids, no `ghcr.io` or repository URLs. Leave out `AGENTS.md`, `.agents/` and `.codex/` too. Build from `git archive` into a staging folder, strip those, then run `poc/office/make_clean_zip.py` (it excludes all of these).
 4. **Nothing irreversible without the product lead's typed go-ahead in the task:** merges to `main`, production or UAT changes, deleting branches or data, creating API keys, sending anything outside the repo. Opening a branch or a draft PR is fine.
 5. **Never skip, disable or weaken a test to get green.**
 6. **Don't re-ask anything already decided.** Check `docs/decisions.md` and `docs/project/memory.md` first.

@@ -18,6 +18,7 @@ Last full review: 30 Nov 2026.
 | Office checks B14 to B16, W8, real-data comparison | todo | none | Office run | Run inside the office; only the differences come back |
 | Tableau worksheet asks W1 to W9 | todo | none | Tableau owners | Show the working POC with the asks |
 | Java edge (SSO, identity, limits, audit) | todo | none | Bank: Spring Boot version, SSO details | Start once the version is confirmed |
+| Sync UAT repos with `hk-eli` main (subtree split of `poc/` and `web/`) and set `hk-eli-backend` default branch to `main` | todo | none | Product lead: the default-branch switch in repo settings | Run the subtree split, open PRs in both UAT repos |
 | Elasticsearch store (replaces SQLite/MariaDB in UAT) | todo | none | Bank: Elasticsearch access for the project | Design the index layout for history, feedback and audit |
 
 ## Waiting on the product lead

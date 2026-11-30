@@ -23,7 +23,7 @@ The one real gap: Codex has no coordinator that messages running tasks by itself
 ## One-time setup (about 20 minutes)
 
 1. **Merge the PR that adds these files** to `main` of `repos-3sds/hk-eli`. Codex reads `AGENTS.md` from the branch it starts on.
-2. **Connect GitHub to Codex** (Codex settings, connect your GitHub account) and give it access to `repos-3sds/hk-eli`, `hk-eli-backend` and `hk-eli-frontend` only. Don't add the colleague repos.
+2. **Connect GitHub to Codex** (Codex settings, connect your GitHub account) and give it access to `repos-3sds/hk-eli`, `hk-eli-backend` and `hk-eli-frontend` only. The Codex GitHub app is already on `hk-eli` (its bot commented on PR #27); add the other two in the app's repository access.
 3. **Create a cloud environment** for `repos-3sds/hk-eli` (Settings, Codex Cloud, Environments):
    - Install script:
      ```bash
@@ -33,6 +33,8 @@ The one real gap: Codex has no coordinator that messages running tasks by itself
    - Internet access: leave public internet off for the agent phase; turn on "package manager domains" only if a task must install something new.
    - No secrets. The repo works with mock Tableau and the model off. Add a Gemini key as a secret only if you want live-model tests, and never for UAT or office values.
    - Publish the environment.
+   - Make two more environments, one each for `repos-3sds/hk-eli-backend` (install: `python3.12 -m venv .venv && .venv/bin/python -m pip install --require-hashes -r requirements-dev.txt`) and `repos-3sds/hk-eli-frontend` (install: `npm ci`). Use them only for UAT image and deploy work; code changes start in `hk-eli`. Each of those repos has its own short `AGENTS.md` that points back here.
+   - Don't add the colleague repos to Codex. Codex can push to any repo it is given; keeping them out is what keeps them safe. Read them from the local clones on the Mac when you need to compare.
 4. **Open the repo in the Codex desktop app** on the Mac (`~/Documents/hk-eli`) as a project, and trust it so `.codex/config.toml` and `.codex/agents/` load.
 5. **Create your private notes:** copy the private notes file I gave you into `~/Documents/hk-eli/docs/project/private-notes.md`. It is git-ignored.
 6. **Turn on code review** for the repo (Codex settings, Code review: automatic review on PRs). It follows the "Code Review Rules" section of `AGENTS.md`. You can also comment `@codex review` on any PR.
@@ -89,6 +91,7 @@ Spawn the hk-eli-reviewer agent on branch codex/<slug> and report its findings.
 | `poc/AGENTS.md`, `web/AGENTS.md` | Folder-specific rules and commands |
 | `docs/project/memory.md` | Shared project memory (public-safe) |
 | `docs/project/TASKS.md` | Workstream tracker |
+| `docs/project/approaches.md` | All repos and approaches, with status |
 | `.agents/skills/hk-eli-coordinator/` | Plan, split, status review |
 | `.agents/skills/hk-eli-workstream/` | One workstream end to end |
 | `.agents/skills/hk-eli-status/` | Final self-check |
