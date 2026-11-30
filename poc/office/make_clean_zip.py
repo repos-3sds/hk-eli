@@ -43,6 +43,8 @@ EXCLUDE = [
     ".env", ".env.*", "*.pem", "*.key", "*.p12", "*.pfx", "*.crt", "*.cer", "id_rsa*", "id_ed25519*",
     ".npmrc", "pip.conf", "pip.ini", ".pypirc", ".netrc", "secrets.*", "*.secret", "credentials*.json",
     ".claude/settings.local.json",
+    # agent instruction files: they name repositories and the way we work, not for the office
+    "AGENTS.md", "AGENTS.override.md", ".agents/", ".codex/",
     # installed dependencies and virtual environments
     "node_modules/", ".venv/", "venv/", "/env/", ".tox/", ".nox/", "site-packages/",
     # caches and build output

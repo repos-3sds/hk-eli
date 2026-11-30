@@ -1,3 +1,7 @@
 node_modules/
 dist/
 .angular/
+
+# Private project context, never committed (this repo is public)
+docs/project/private-notes.md
+.codex-log/

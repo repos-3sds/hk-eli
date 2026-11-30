@@ -1,0 +1,6 @@
+# Project-scoped Codex settings for HK ELI. Loaded only when you trust this project.
+# User-level settings (model, provider, profiles) stay in ~/.codex/config.toml.
+
+[agents]
+# Parallel subagents a single task may open (coordinator fan-out). Keep modest: they spend tokens.
+max_concurrent_threads_per_session = 4
