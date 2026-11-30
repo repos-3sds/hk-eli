@@ -1,6 +1,6 @@
 # HK ELI Chatbot docs
 
-Start here before changing anything. Read in this order:
+Start here before changing anything. The live project state (memory, workstreams, how tasks run) is in [project/](project/). Read in this order:
 
 1. [business-vision.md](business-vision.md): the vision, business objective (measurable uplift by end 2029 against an Oct to Dec 2026 baseline), who it serves, scope, success metrics and the seven guiding principles.
 2. [decisions.md](decisions.md): the stakeholder answers and the product and technical decisions made since discovery. These win over anything older.

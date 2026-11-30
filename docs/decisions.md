@@ -38,7 +38,10 @@ The internal deck's quote-count and district rollover figures are single example
 
 | Decision | Detail | By |
 | --- | --- | --- |
-| Orchestrator | No Dify. Stork AI is the orchestrator, using its Gemini adapter for now. | Product lead, 3 Nov |
+| Orchestrator (superseded 24 Nov) | No Dify. Stork AI is the orchestrator, using its Gemini adapter for now. | Product lead, 3 Nov |
+| Orchestrator and UAT stack | Move orchestration from the Stork API to Dify: Python assembles context, Dify processes, fetches through a Python tool and streams, Python grades against the data (one rewrite, then template). Bank UAT stack: Web Components (Polymer/Lit) built natively in Digimarkets, Java + Spring Boot, Python + Flask AI services, Elasticsearch, enterprise ELK, secrets from the bank's secrets service. | Product lead, 24 Nov |
+| Digimarkets widget | Digimarkets accepts only widgets built natively in its own framework; the Angular `web/` stays the demo and reference. | Product lead, 25 Nov |
+| Project management | The same rules, memory and tracker serve Claude Code and Codex: `AGENTS.md`, `docs/project/memory.md`, `docs/project/TASKS.md`. | Product lead, 30 Nov |
 | Where AI is allowed | Figures, tables and lists are computed from data. The model only rewords the lead sentence of a chat answer, behind guardrails, with every call written to the prompt audit. Now enforced by the agent in `poc/` (figure check against the Tableau rows, model-call log). | Business vision principle 1, R1, R20 |
 | Stack | The bank's engineering standards: Java 21 and Spring Boot 3.5, Angular 21 with Angular Material, MariaDB, Elasticsearch, OpenTelemetry and ELK, Vault, pinned versions, tests. Where the standards conflict with the points above (name, Stork AI, look), ours win. | Product lead, 3 Nov |
 | Look | A dark Digimarkets-style widget, following the Digimarkets style guide, not the NPA or Inter look | Product lead, 3 Nov |
